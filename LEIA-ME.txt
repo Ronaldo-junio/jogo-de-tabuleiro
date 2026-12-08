@@ -1,0 +1,101 @@
+JOGO DE TABULEIRO — APK (Android) — versão 1.1
+================================================
+
+O QUE É
+-------
+O Jogo de Tabuleiro (terra, rio, barcos, pontes, fábricas, dinheiro e o rei
+com a coroa dourada) em aplicativo para Android, para jogar no celular sem
+precisar abrir o site.
+
+NOVIDADES DA VERSÃO 1.1
+-----------------------
+- Online direto: não precisa mais digitar endereço de servidor. É só criar
+  a sala e passar o código. Não precisa mais colocar o relay no ar.
+- Dificuldade contra a Nina: Fácil, Médio ou Difícil (escolhe na tela inicial).
+- Record: placar salvo no aparelho com vitórias e derrotas contra a Nina
+  em cada dificuldade, melhor sequência de vitórias, vitórias no modo local
+  e no online, e total de partidas.
+
+MODOS DE JOGO (os 3 estão no aplicativo)
+----------------------------------------
+1) Contra a Nina — escolha a dificuldade na tela inicial:
+   Fácil (a Nina joga no aleatório e erra bastante), Médio (a IA de
+   sempre) ou Difícil (ela caça o seu rei, captura peças e compra fábricas).
+2) 2 jogadores no mesmo celular — você e outra pessoa revezando os turnos
+   no mesmo aparelho: azul (Jogador 1) x vermelho (Jogador 2).
+3) Online — cada jogador no seu celular, com sala e código de 4 letras.
+   Direto, sem digitar endereço de servidor. Precisa de internet nos dois
+   celulares. Na primeira conexão pode demorar alguns segundos.
+
+RECORD (placar)
+---------------
+Na tela inicial tem o painel "Record": vitórias e derrotas contra a Nina
+em cada dificuldade, melhor sequência de vitórias contra a Nina, vitórias
+no modo local (Jogador 1 x Jogador 2), vitórias e derrotas no online e
+total de partidas. O recorde é atualizado sozinho quando a partida termina
+e aparece também na tela de vitória. O botão "Zerar recorde" apaga tudo
+(pede confirmação).
+
+COMO INSTALAR NO CELULAR
+-------------------------
+1) Passe o arquivo JogoDeTabuleiro.apk para o celular (WhatsApp, cabo USB,
+   Google Drive, etc.).
+2) No celular, toque no arquivo para instalar.
+3) O Android vai avisar que é um app de "origem desconhecida" — é normal:
+   este APK é de depuração (debug), não veio da Play Store. Toque em
+   "Permitir desta fonte" / "Instalar mesmo assim".
+4) Abra o app "Jogo de Tabuleiro" e escolha o modo de jogo.
+   A partida é salva automaticamente no aparelho: pode fechar e voltar
+   depois que o jogo continua de onde parou (no modo online, comece uma
+   sala nova).
+
+REGRAS (iguais às do jogo do site)
+----------------------------------
+- Tabuleiro 8x8. As linhas do meio (3 e 4) são o rio; o resto é terra.
+- Cada turno vale UMA ação: mover, embarcar, navegar, desembarcar, comprar
+  ou passar a vez. Peça anda 1 casa, só para cima/baixo/esquerda/direita,
+  nunca na diagonal. Capturar é ocupar a casa da peça inimiga.
+- Barco ($40): anda 1 casa por turno na água. Embarcar conta como o turno.
+- Ponte ($25): sobre a água, vira caminho a pé e porto. O barco passa POR
+  BAIXO da ponte, pulando para a casa seguinte.
+- Barreira ($15): bloqueia a passagem numa casa de terra vazia.
+- Fábrica ($50): +$15 de renda por turno. Renda base: $10 por turno.
+- Peça nova ($30): nasce no seu território (suas três fileiras).
+- Cada lado tem um REI (peça com a coroa dourada): ele anda, embarca e
+  captura como peça comum, mas NÃO pode ser comprado. Quem capturar o rei
+  adversário vence na hora. A partida também acaba quando todas as peças
+  de um lado são destruídas, não importa o dinheiro em caixa.
+
+MODO ONLINE — DIRETO, SEM SERVIDOR PARA CONFIGURAR
+---------------------------------------------------
+Um jogador toca em "Criar sala" e passa o código de 4 letras para o outro,
+que digita o código e toca em "Entrar". Pronto: cada um joga no seu celular,
+azul x vermelho. As jogadas vão direto de um celular para o outro (a nuvem
+pública gratuita do PeerJS só ajuda os dois celulares a se encontrarem).
+Se a conexão cair, crie ou entre na sala de novo com o mesmo código.
+
+O servidor "relay" antigo (pasta relay/: server.js + package.json) continua
+guardado no repositório para uso futuro, mas não é mais necessário para
+jogar online — não precisa subir nada no Render.
+
+ARQUIVOS NESTA PASTA
+--------------------
+- JogoDeTabuleiro.apk — o aplicativo (debug, assinado com chave de debug).
+- JogoDeTabuleiro.html — o jogo completo num único arquivo (abre no
+  navegador do computador ou do celular, sem instalar nada).
+- relay/server.js, relay/package.json — servidor antigo do modo online
+  (guardado, não é mais necessário).
+- relay/test-protocol.js — teste automático do modo online antigo (2
+  jogadores simulados jogando 40 turnos pelo relay).
+
+DETALHES TÉCNICOS (para quem for reconstruir o APK)
+---------------------------------------------------
+- Pacote: com.ronaldo.jogodetabuleiro — app nativo mínimo (WebView) com o
+  jogo embutido; sem Capacitor/AndroidX, por isso o APK é leve.
+- Versão: 1.1 (versionCode 2), debug, assinada com chave de depuração (não
+  é a assinatura de publicação da Play Store). Atualiza a versão 1.0 sem
+  precisar desinstalar, pois usa a mesma chave de depuração.
+- Alvo: Android 5.0+ (minSdk 23), targetSdk 35, compilado com SDK 35,
+  JDK Temurin 17.
+- Fontes do projeto: workspace/jogo-de-tabuleiro-repo/ (www/index.html,
+  native/, relay/) e o script de reconstrução build-apk.sh.

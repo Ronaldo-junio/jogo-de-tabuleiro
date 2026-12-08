@@ -1,0 +1,8 @@
+node_modules/
+**/build/
+*.apk
+*.idsig
+*.keystore
+**/ic_launcher.png
+android-sdk/
+jdk17/

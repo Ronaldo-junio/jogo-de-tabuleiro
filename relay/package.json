@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Relay WebSocket para o modo online do Jogo de Tabuleiro (2 jogadores, cada um no seu celular).","license":"MIT","main":"server.js","name":"jogo-tabuleiro-relay","scripts":{"start":"node server.js","test":"node test-protocol.js"},"version":"1.0.0"}
